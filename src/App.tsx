@@ -1,27 +1,24 @@
-import React, {useState, useEffect} from "react";
-import {
-  Main,
-  Timeline,
-  Expertise,
-  Project,
-  Contact,
-  Blog,
-  Navigation,
-  Footer,
-} from "./components";
-import ScrollReveal from './components/ScrollReveal';
-import ProfileCard from './components/ProfileCard';
+import React, {useState, useEffect, useLayoutEffect} from "react";
+import { Main, Boxes } from "./components";
+import Marquee from "./components/Marquee";
 import './index.scss';
+import './fx/fx.scss';
+import { MotionConfig } from 'framer-motion';
 
 function App() {
-    const [mode, setMode] = useState<string>('light');
+    // Follow the system theme until the visitor picks one; remember their pick.
+    const [mode, setMode] = useState<string>(() => {
+        try {
+            const saved = localStorage.getItem('theme');
+            if (saved) return saved;
+        } catch {}
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    });
 
     const handleModeChange = () => {
-        if (mode === 'dark') {
-            setMode('light');
-        } else {
-            setMode('dark');
-        }
+        const next = mode === 'dark' ? 'light' : 'dark';
+        setMode(next);
+        try { localStorage.setItem('theme', next); } catch {}
     }
 
     useEffect(() => {
@@ -33,32 +30,30 @@ function App() {
         window.scrollTo({top: 0, left: 0, behavior: 'auto'});
       }, []);
 
-    useEffect(() => {
+    // Layout effect so the theme class lands before the first paint (no light flash).
+    useLayoutEffect(() => {
         const cls = mode === 'dark' ? 'dark-mode' : 'light-mode';
         document.body.classList.remove('dark-mode', 'light-mode');
         document.body.classList.add(cls);
         return () => document.body.classList.remove(cls);
       }, [mode]);
 
+    // Framer animations follow the visitor's reduced-motion setting.
     return (
+    <MotionConfig reducedMotion="user">
     <div className="main-container">
-        <div className="grain-overlay" aria-hidden="true" />
-        <Navigation parentToChild={{mode}} modeChange={handleModeChange}/>
+        <Main mode={mode} onModeChange={handleModeChange}/>
         <div className="page-layout">
-            <aside className="profile-rail">
-                <ProfileCard/>
-            </aside>
             <main className="page-content">
-                <Main/>
-                <ScrollReveal><Expertise/></ScrollReveal>
-                <ScrollReveal delay={100}><Timeline/></ScrollReveal>
-                <ScrollReveal delay={100}><Project/></ScrollReveal>
-                <ScrollReveal delay={100}><Blog/></ScrollReveal>
-                <ScrollReveal delay={100}><Contact/></ScrollReveal>
+                <Boxes/>
             </main>
         </div>
-        <Footer />
+        <h1 className="name-band">
+            <span className="fx-sr">Rishikesh Regatte</span>
+            <Marquee className="name-marquee" items={["Rishikesh Regatte"]} />
+        </h1>
     </div>
+    </MotionConfig>
     );
 }
 

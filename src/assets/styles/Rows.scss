@@ -122,18 +122,6 @@
     transform: translate(4px, -4px);
 }
 
-/* Nested link (e.g. GitHub) must not trigger the row's own action. */
-.section-row-link {
-    position: relative;
-    z-index: 2;
-    color: var(--text-muted);
-    transition: color .2s ease;
-}
-
-.section-row-link:hover {
-    color: var(--accent);
-}
-
 @media screen and (max-width: 768px) {
     .section-row {
         gap: 16px;

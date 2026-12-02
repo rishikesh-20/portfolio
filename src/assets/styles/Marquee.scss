@@ -1,0 +1,37 @@
+/* Endless sideways strip (used for the name band). */
+.marquee {
+    overflow: hidden;
+    /* Soft fade at both edges so words slide in and out. */
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.marquee-set {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.marquee-item {
+    font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    white-space: nowrap;
+    padding-right: 0.9em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+
+    /* Middle dot separator between words. */
+    &::after {
+        content: "·";
+        padding-left: 0.9em;
+        color: var(--ghost);
+    }
+}

@@ -1,11 +1,19 @@
 import React from "react";
-import SectionHeading from "./SectionHeading";
-import "@fortawesome/free-regular-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPython, faAws } from "@fortawesome/free-brands-svg-icons";
-import { faCode } from "@fortawesome/free-solid-svg-icons";
-import Chip from "@mui/material/Chip";
-import "../assets/styles/Expertise.scss";
+import {
+  SiScikitlearn, SiLangchain, SiPandas, SiNumpy, SiDatabricks, SiApacheairflow, SiAirbyte,
+  SiDuckdb, SiMlflow, SiPython, SiOpenjdk, SiCplusplus, SiJavascript, SiReact, SiStreamlit,
+  SiNodedotjs, SiGit,
+} from "react-icons/si";
+import { FaAws } from "react-icons/fa";
+import {
+  TbBinaryTree, TbChartDots, TbFileSearch, TbPrompt, TbDelta, TbTransform,
+  TbBuildingWarehouse, TbBooks, TbSql, TbApi, TbChartBar,
+} from "react-icons/tb";
+
+// Skills data for the scrolling Skills tile.
+
+// A symbol plus its colour (omitted when the brand colour is too dark to read on dark).
+export type SkillIcon = [React.ComponentType<{ "aria-hidden"?: boolean }>, string?];
 
 const skillsCategoryOne = [
   "XGBoost",
@@ -45,59 +53,51 @@ const skillsCategoryThree = [
   "Git"
 ];
 
-const groups = [
+export const groups = [
   {
-    icon: faPython,
     title: "AI and Machine Learning",
-    desc: "Building AI and machine learning systems, including retrieval-augmented generation, LLM applications, and predictive modeling with the Python data science stack.",
-    chipTitle: "Skills:",
     items: skillsCategoryOne,
   },
   {
-    icon: faAws,
     title: "Data Engineering and Cloud",
-    desc: "Experience building and orchestrating data pipelines using modern data engineering frameworks and cloud services.",
-    chipTitle: "Tools:",
     items: skillsCategoryTwo,
   },
   {
-    icon: faCode,
     title: "Languages and Development",
-    desc: "Comfortable across multiple programming languages and full stack tooling, building data driven applications, dashboards, and APIs.",
-    chipTitle: "Technologies:",
     items: skillsCategoryThree,
   },
 ];
 
-function Expertise() {
-  return (
-    <div className="container" id="expertise">
-      <div className="skills-container">
-        <SectionHeading top="Technical" bottom="Skills" />
-
-        <div className="skill-rows">
-          {groups.map((group) => (
-            <div className="skill-row" key={group.title}>
-              <div className="skill-row-head">
-                <span className="skill-row-icon">
-                  <FontAwesomeIcon icon={group.icon} />
-                </span>
-                <div>
-                  <h3>{group.title}</h3>
-                  <p>{group.desc}</p>
-                </div>
-              </div>
-              <div className="skill-row-chips">
-                {group.items.map((label) => (
-                  <Chip key={label} className="chip" label={label} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default Expertise;
+// Logos for the strips; skills not listed here get a plain glyph.
+// Brand logos where one exists (Simple Icons); a fitting symbol otherwise (Tabler).
+export const ICONS: Record<string, SkillIcon> = {
+  XGBoost: [TbBinaryTree, "#1A9FDB"],
+  Matplotlib: [TbChartDots, "#4C9ED9"],
+  "Retrieval-Augmented Generation": [TbFileSearch, "#10A37F"],
+  "Prompt Engineering": [TbPrompt, "#A78BFA"],
+  "Delta Lake": [TbDelta, "#00ADD4"],
+  "ETL Pipelines": [TbTransform, "#F59E0B"],
+  "Data Warehousing": [TbBuildingWarehouse, "#29B5E8"],
+  "Unity Catalog": [TbBooks, "#FF3621"],
+  SQL: [TbSql, "#6CA0DC"],
+  "REST APIs": [TbApi, "#22C55E"],
+  "Power BI": [TbChartBar, "#F2C811"],
+  "Scikit-learn": [SiScikitlearn, "#F7931E"],
+  LangChain: [SiLangchain],
+  Pandas: [SiPandas, "#E70488"],
+  NumPy: [SiNumpy, "#4DABCF"],
+  Databricks: [SiDatabricks, "#FF3621"],
+  "Apache Airflow": [SiApacheairflow, "#017CEE"],
+  Airbyte: [SiAirbyte, "#615EFF"],
+  DuckDB: [SiDuckdb, "#FFC800"],
+  MLflow: [SiMlflow, "#0194E2"],
+  AWS: [FaAws, "#FF9900"],
+  Python: [SiPython, "#3776AB"],
+  Java: [SiOpenjdk, "#ED8B00"],
+  "C++": [SiCplusplus, "#00599C"],
+  JavaScript: [SiJavascript, "#F7DF1E"],
+  React: [SiReact, "#61DAFB"],
+  Streamlit: [SiStreamlit, "#FF4B4B"],
+  "Node.js": [SiNodedotjs, "#5FA04E"],
+  Git: [SiGit, "#F05032"],
+};

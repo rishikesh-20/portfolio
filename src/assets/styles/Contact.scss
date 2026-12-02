@@ -44,3 +44,16 @@ form {
   width: 100% !important;
   margin-bottom: 15px !important;
 }
+/* Profile links inside the Contact panel. */
+.contact-links {
+  display: flex;
+  gap: 24px;
+
+  a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+  }
+}

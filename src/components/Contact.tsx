@@ -6,6 +6,8 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SendIcon from '@mui/icons-material/Send';
 import TextField from '@mui/material/TextField';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
 function Contact() {
 
@@ -56,6 +58,10 @@ function Contact() {
         <div className="contact_wrapper">
           <SectionHeading top="Let's Work" bottom="Together" />
           <p>Got a project waiting to be realized? Let's collaborate and make it happen!</p>
+          <p className="contact-links">
+            <a href="https://github.com/rishikesh-20" target="_blank" rel="noreferrer"><GitHubIcon /> GitHub</a>
+            <a href="https://www.linkedin.com/in/rishikeshregatter/" target="_blank" rel="noreferrer"><LinkedInIcon /> LinkedIn</a>
+          </p>
           <Box
             ref={form}
             component="form"

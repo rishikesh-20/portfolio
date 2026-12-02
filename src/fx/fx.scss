@@ -1,0 +1,85 @@
+/* ─── Count-up numbers and highlighted words ─── */
+
+/* ─── Count-up metrics: same look as highlighted words (bright, semi-bold,
+   thin underline drawing in) ─── */
+
+/* Underline colour follows the block: blue by default, orange for Work, red for Blog. */
+.box-work, .panel-work { --line: var(--hl); }
+.panel-blog { --line: var(--hover); }
+
+/* Inside the Work and Blog panels the accent itself (company names, icons, card
+   edges) takes the block's colour too. --hl-text is the readable orange. */
+.panel-work { --accent: var(--hl-text); }
+.panel-blog { --accent: var(--hover); }
+
+.fx-metric {
+  position: relative;
+  display: inline-block;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background-image: linear-gradient(var(--line, var(--accent)), var(--line, var(--accent)));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size .8s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.is-on { background-size: 100% 2px; }
+}
+
+.fx-metric,
+.fx-metric span {
+  color: var(--text);
+}
+
+/* Inside a highlighted phrase the phrase's own underline is enough. */
+.hl .fx-metric { background-image: none; }
+
+/* Final value reserves the width; the live value paints over it. */
+.fx-metric-final {
+  color: transparent !important;
+}
+
+.fx-metric-live {
+  position: absolute;
+  inset: 0;
+  text-align: right;
+}
+
+/* Visually hidden, still read by screen readers. */
+.fx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ─── Highlighted words: bright, semi-bold, with a thin blue underline that
+   draws in left to right when the word scrolls into view ─── */
+mark.hl {
+  color: var(--text);
+  font-weight: 600;
+  background-color: transparent;
+  background-image: linear-gradient(var(--line, var(--accent)), var(--line, var(--accent)));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size .8s cubic-bezier(0.22, 1, 0.36, 1) .15s;
+
+  &.is-on { background-size: 100% 2px; }
+}
+
+/* ─── Monospace for dates and labels ─── */
+.section-row-meta,
+.section-row-meta * {
+  font-family: var(--mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mark.hl, .fx-metric { transition: none; }
+}

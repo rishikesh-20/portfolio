@@ -1,57 +1,69 @@
 /* ─── Design tokens ───
-   Built from the supplied palette: EDEDE9 · D6CCC2 · F5EBE0 · E3D5CA · D5BDAF.
-   Light mode uses them directly; dark mode uses deep warm neutrals from the same
-   family with the palette as foreground. All pairs verified at WCAG AA. */
+   Minimal palette: off-white / near-black base, blue for interaction and
+   highlights, orange for the Work block, red for hover and the Blog block. */
 .dark-mode {
-  --bg: #1C1917;
-  --panel: #262220;
-  --panel-2: #322C29;
-  --border: #463E38;
-  --text: #F5EBE0;
-  --text-muted: #BFB0A4;
-  --accent: #D5BDAF;
-  --accent-hover: #E3D5CA;
-  --on-accent: #1C1917;
-  --ghost: #605348;
-  --accent-2: #B9C2B4;
-  --accent-2-soft: #262B26;
-  --card: #2A2422;
+  --bg: #0B0B0C;
+  --panel: #141416;
+  --panel-2: #1C1C1F;
+  --border: #2A2A2E;
+  --text: #F2F2F2;
+  --text-muted: #A1A1A6;
+  --accent: #6B8AFF;
+  --accent-hover: #8FA6FF;
+  --on-accent: #0B0B0C;
+  --ghost: #3A3A3F;
+  --accent-2: #F2F2F2;
+  --accent-2-soft: #1C1C1F;
+  --hl: #FF5A1F;
+  --hl-text: #FF7A45;
+  --hover: #FF4D52;
 }
 
 .light-mode {
-  --bg: #F5EBE0;
-  /* Panels match the profile card so every surface reads warm. */
-  --panel: #E3D5CA;
-  --panel-2: #D6CCC2;
-  --border: #D5BDAF;
-  --text: #332C26;
-  --text-muted: #5C5148;
-  --accent: #6E5140;
-  --accent-hover: #533C2F;
-  --on-accent: #F5EBE0;
-  --ghost: #C9B49E;
-  --accent-2: #4E5349;
-  --accent-2-soft: #E2E4DE;
-  --card: #E3D5CA;
+  --bg: #FAFAF9;
+  --panel: #F1F1EF;
+  --panel-2: #E8E8E5;
+  --border: #E2E2DE;
+  --text: #111111;
+  --text-muted: #55555A;
+  --accent: #2F5BFF;
+  --accent-hover: #1E44D6;
+  --on-accent: #FAFAF9;
+  --ghost: #C9C9CC;
+  --accent-2: #111111;
+  --accent-2-soft: #E8E8E5;
+  --hl: #FF5A1F;
+  /* Darker orange for orange text, so it stays readable on off-white. */
+  --hl-text: #C2410C;
+  --hover: #E5252A;
 }
 
-/* ─── Type scale (Fraunces, optical-size driven) ─── */
+/* ─── Type scale (Geist + Geist Mono) ─── */
 :root {
   --fs-display: clamp(2.6rem, 11vw, 9rem);
   --fs-h2: clamp(2rem, 5vw, 3.5rem);
   --fs-body: 1.0625rem;
-  --font: "Fraunces", Georgia, "Times New Roman", serif;
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
 
   /* One radius scale, used everywhere. */
-  --radius-lg: 24px;
-  --radius-md: 16px;
-  --radius-sm: 10px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
   --radius-pill: 999px;
+}
+
+/* Text grows with wide windows so it keeps pace with the full-width layout:
+   16px up to ~1450px wide, up to 19px on large displays. */
+html {
+  font-size: clamp(16px, 1.1vw, 19px);
 }
 
 body {
   margin: 0;
-  background-color: var(--bg);
+  /* !important: MUI's CssBaseline otherwise paints the body white, which shows
+     on overscroll in dark mode. */
+  background-color: var(--bg) !important;
   color: var(--text);
   font-family: var(--font);
   font-optical-sizing: auto;
@@ -81,7 +93,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--hover);
   transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out;
 }
 
@@ -97,7 +109,7 @@ h1, h2, h3 {
   font-variation-settings: "opsz" 72;
 }
 
-/* Two-tone display headline (hero) */
+/* Two-tone display headline (section headings) */
 .display-line {
   font-family: var(--font);
   font-size: var(--fs-display);
@@ -113,120 +125,21 @@ h1, h2, h3 {
   color: var(--ghost);
 }
 
-/* ─── Floating pill navigation ─── */
-.nav-pill {
-  background: transparent !important;
-  box-shadow: none !important;
-  background-image: none !important;
-  padding-top: 22px;
-  transition: padding-top .3s ease;
-}
-
-.nav-pill.scrolled {
-  padding-top: 12px;
-}
-
-.nav-pill .navigation-bar {
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  margin: 0 auto;
-  min-height: 0 !important;
-  padding: 7px 12px !important;
-  gap: 4px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(10px);
-
-  .nav-link {
-    padding: 9px;
-    border-radius: var(--radius-pill);
-    color: var(--text-muted);
-    transition: color .2s ease, background-color .2s ease;
-
-    svg { font-size: 1.3rem; }
-  }
-
-  .nav-link:hover,
-  .nav-link:focus-visible {
-    color: var(--accent);
-    background-color: var(--panel-2);
-  }
-
-  svg {
-    cursor: pointer;
-    color: inherit;
-  }
-}
-
-/* Tooltips are portaled to body — they inherit tokens because body carries the mode class. */
-.MuiTooltip-tooltip {
-  background-color: var(--panel-2) !important;
-  color: var(--text) !important;
-  border: 1px solid var(--border);
-  font-family: var(--font) !important;
-  font-size: 0.82rem !important;
-  letter-spacing: 0.04em;
-  padding: 6px 10px !important;
-  border-radius: var(--radius-sm) !important;
-}
-
-.MuiTooltip-arrow {
-  color: var(--panel-2) !important;
-}
-
-.nav-pill .mode-toggle {
-  color: var(--text-muted) !important;
-  margin-left: 2px;
-  transition: color .2s ease, background-color .2s ease;
-}
-
-.nav-pill .mode-toggle:hover {
-  color: var(--accent) !important;
-  background-color: var(--panel-2) !important;
-}
-
-.nav-drawer .MuiDrawer-paper {
-  background-color: var(--panel);
-  background-image: none;
-  border-right: 1px solid var(--border);
-}
-
-.navigation-bar-responsive {
-  background-color: var(--panel);
-  height: 100%;
-
-  span, p {
-    color: var(--text);
-    font-family: var(--font);
-  }
-
-  .MuiDivider-root {
-    border-color: var(--border);
-  }
-}
-
-/* ─── Two-column page: sticky profile rail + scrolling content ─── */
+/* ─── Page column ─── */
 .page-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 340px) 1fr;
-  gap: 56px;
-  /* One shared top offset clearing the nav pill, so the rail and the content
-     column start on the same baseline. */
-  padding: 104px 6% 0 5%;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 6%;
   align-items: start;
   position: relative;
   z-index: 1;
 }
 
-.profile-rail {
-  position: sticky;
-  top: 104px;
-}
-
 .page-content {
   min-width: 0;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
 /* Sections carry no top padding — spacing lives between them — so a section's
@@ -237,7 +150,7 @@ h1, h2, h3 {
 
 /* Tail room so the last section can still scroll to the same offset. */
 .page-content {
-  padding-bottom: 220px;
+  padding-bottom: 40px;
 }
 
 #expertise, #history, #projects, #blog, #contact {
@@ -263,12 +176,6 @@ h1, h2, h3 {
     padding: 0 6%;
   }
 
-  .profile-rail {
-    position: static;
-    padding-top: 130px;
-    max-width: 360px;
-  }
-
   .page-content {
     padding-top: 0;
   }
@@ -278,35 +185,6 @@ h1, h2, h3 {
   .page-layout {
     padding: 0 5%;
   }
-
-  .profile-rail {
-    max-width: 100%;
-  }
-}
-
-.container {
-  width: 100%;
-  position: relative;
-  z-index: 1;
-}
-
-.header-image {
-  width: 100%;
-  height: 450px;
-
-  img {
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-  }
-}
-
-.mobile-menu-top {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  font-weight: bold;
 }
 
 .items-container {
@@ -317,23 +195,6 @@ h1, h2, h3 {
   justify-content: center;
   position: relative;
   z-index: 1;
-}
-
-/* ─── Light-mode component tweaks ─── */
-.light-mode {
-  background-color: var(--bg);
-
-
-
-
-  .resume-btn {
-    border-color: var(--text) !important;
-    color: var(--text) !important;
-
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.06) !important;
-    }
-  }
 }
 
 /* ─── MUI form inputs ─── */
@@ -367,73 +228,8 @@ h1, h2, h3 {
   }
 }
 
-/* ─── Film grain overlay ─── */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ─── Scroll reveal (base fade-rise) ─── */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-
-  &.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ─── Mask-reveal for section headings ─── */
-.scroll-reveal h1 {
-  clip-path: inset(0 0 100% 0);
-  transform: translateY(38%);
-  opacity: 0;
-}
-
-.scroll-reveal.is-visible h1 {
-  animation: mask-up 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
-}
-
-@keyframes mask-up {
-  from { clip-path: inset(0 0 100% 0); transform: translateY(38%); opacity: 0; }
-  to   { clip-path: inset(0 0 0 0);    transform: translateY(0);   opacity: 1; }
-}
-
-/* ─── Staggered card fade-rise ─── */
-.scroll-reveal .section-rows .section-row,
-.scroll-reveal .skills-grid .skill {
-  opacity: 0;
-}
-
-.scroll-reveal.is-visible .section-rows .section-row,
-.scroll-reveal.is-visible .skills-grid .skill {
-  animation: card-rise 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@for $i from 1 through 6 {
-  .scroll-reveal.is-visible .section-rows .section-row:nth-child(#{$i}),
-  .scroll-reveal.is-visible .skills-grid .skill:nth-child(#{$i}) {
-    animation-delay: #{160 + ($i - 1) * 110}ms;
-  }
-}
-
-@keyframes card-rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
 /* ─── Animated link underline (nav + inline) ─── */
 
-.about-section .content .bio a::after,
 .contact_wrapper a::after {
   content: "";
   position: absolute;
@@ -447,87 +243,12 @@ h1, h2, h3 {
   transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.about-section .content .bio a::after,
 .contact_wrapper a::after {
   left: 0;
   right: 0;
   bottom: -2px;
 }
 
-.about-section .content .bio a:hover::after,
 .contact_wrapper a:hover::after {
   transform: scaleX(1);
-}
-
-/* ─── Hero load choreography ─── */
-@keyframes hero-fade-up {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.about-section .content .display-line {
-  display: block;
-  animation: mask-up 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.about-section .content .display-line:nth-child(1) { animation-delay: 160ms; }
-.about-section .content .display-line:nth-child(2) { animation-delay: 300ms; }
-
-.profile-card .social_icons a {
-  opacity: 0;
-  animation: hero-fade-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@for $i from 1 through 3 {
-  .profile-card .social_icons a:nth-child(#{$i}) {
-    animation-delay: #{560 + ($i - 1) * 90}ms;
-  }
-}
-
-.profile-card .profile-name { animation: hero-fade-up 620ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
-.profile-card .profile-role { animation: hero-fade-up 620ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
-.profile-card .profile-blurb { animation: hero-fade-up 620ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both; }
-.about-section .content p.bio { animation: hero-fade-up 720ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both; }
-
-
-/* ─── Typewriter cursor ─── */
-@keyframes tw-blink {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0; }
-}
-
-.typewriter-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 0.95em;
-  margin-left: 3px;
-  vertical-align: -0.14em;
-  background-color: var(--accent);
-  animation: tw-blink 0.8s step-end infinite;
-  transition: opacity 400ms ease;
-}
-
-.typewriter-cursor.cursor-done {
-  opacity: 0;
-  animation: none;
-}
-
-/* ─── Reduced motion ─── */
-@media (prefers-reduced-motion: reduce) {
-  .scroll-reveal,
-  .scroll-reveal h1,
-  .scroll-reveal .section-rows .section-row,
-  .scroll-reveal .skills-grid .skill,
-  .about-section .content .display-line,
-  .profile-card .social_icons a,
-  .profile-card .profile-name,
-  .profile-card .profile-role,
-  .profile-card .profile-blurb,
-  .about-section .content p.bio {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    animation: none !important;
-  }
-  .typewriter-cursor { animation: none; }
 }
