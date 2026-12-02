@@ -53,10 +53,10 @@
   --radius-pill: 999px;
 }
 
-/* Text grows with wide windows so it keeps pace with the full-width layout:
-   16px up to ~1450px wide, up to 19px on large displays. */
+/* Text grows gently with wide windows to keep pace with the full-width layout:
+   15px on laptops, up to 17px on large displays. */
 html {
-  font-size: clamp(16px, 1.1vw, 19px);
+  font-size: clamp(15px, 0.9vw, 17px);
 }
 
 body {
